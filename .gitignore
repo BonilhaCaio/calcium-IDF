@@ -1,0 +1,17 @@
+.DS_Store
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.rds
+*.RDS
+*.h5ad
+*.h5
+*.h5seurat
+*.tif
+*.tiff
+*.png
+*.pdf
+*.zip
+raw/
+figures/
