@@ -1,54 +1,19 @@
 # calcium-IDF
 
-R implementation of the calcium-associated module scoring and operational
-niche classification used in **Psoriatic calcium-defined niche states define
-an epidermal axis of clinical disease burden**, by Caio Santos Bonilha.
+R implementation of the inverse detection frequency (IDF)-weighted module-scoring procedure used to quantify calcium-associated inflammatory programmes in psoriasis transcriptomic datasets.
+
+The implementation includes IDF weighting, module definitions, module-score calculation, calcium-handling and inflammatory-output scores, derived calcium readouts, and the thresholds used for niche classification.
+
+GSE202011 is provided as the reference implementation. The spatial scoring procedure also applies to GSE206391 at the Visium-spot level, and the script includes the count-based scoring procedure used for GSE194315 at the single-cell level following dataset-specific preparation of the RNA expression matrices.
+
+## Requirements
+
+The reference implementation uses R with the Seurat, Matrix, dplyr, tibble and tidyr packages.
 
 ## Script
 
-`calcium_IDF.R` contains the complete gene lists, inverse detection
-frequency weighting, winsorisation, module scoring, calcium-derived
-readouts, 75th-percentile reference thresholds and four-state classification.
-It includes sample-level niche-burden summaries with zero burden for absent
-states and functions for the count-based PBMC procedure.
+`calcium_IDF.R` contains the IDF-weighted module-scoring procedure and downstream niche classification.
 
-GSE202011 provides the executable spatial reference workflow. The reusable
-spatial scoring functions also accept the prepared expression matrix from
-GSE206391. PBMC functions preserve the distinct weighting and aggregation
-procedures used for GSE194315.
+## Data availability
 
-## Use
-
-Requirements are R, Seurat v5, Matrix, dplyr, tibble and tidyr.
-
-Load the prepared GSE202011 Seurat object as `obj`, with log-normalised
-expression in the Spatial assay data layer. Required metadata fields are
-`orig.ident` for tissue-section identifiers, `status_use` for HC, PsO NL,
-PsO L, PsA NL or PsA L, and `Region2` for dermis or epidermis.
-
-```r
-source("calcium_IDF.R")
-```
-
-Principal outputs are `module_scores`, `module_coverage`, `idf_spot_results`,
-`idf_thresholds` and `idf_sample_layer_summary`. Scores and niche labels are
-added to `obj` metadata. Calcium handling uses the 70-gene union directly,
-and inflammatory output uses its 21-gene list.
-
-For alternative spatial thresholds, reuse the prepared input with
-`run_calcium_spatial_reference(obj, calcium_quantile = 0.70,
-inflammatory_quantile = 0.70)`.
-
-The PBMC scorer accepts a prepared gene-by-cell RNA count matrix across the
-CD45-positive RNA cell universe, retaining NA for genes unavailable in a source
-layer. The PBMC classifier accepts `cell`, `donor_id`, `disease_norm`, `lineage`,
-`calcium_score` and `inflam_score` fields and calculates lineage-specific
-thresholds and donor-level state frequencies. Input preparation supplies the
-original identifiers, clinical annotations and tissue or protein-gated lineage
-labels.
-
-## Public datasets
-
-- [GSE206391](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206391)
-- [GSE202011](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202011)
-- [GSE194315](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194315)
+The datasets analysed in the study are publicly available through GEO under accession numbers GSE206391, GSE202011 and GSE194315.
